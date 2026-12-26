@@ -1,0 +1,415 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\author{Zhouding Liu}
+\date{}
+
+\title[Decreasing conductances in degree three]{Almost sure escape under decreasing conductances\\ on a recurrent graph of degree three}
+\subjclass[2020]{Primary 60J10. Secondary 60J27, 60K37, 05C81}
+\keywords{Random walk, changing environment, recurrence, transience, conductance, bounded degree}
+\hypersetup{pdftitle={Almost sure escape under decreasing conductances on a recurrent graph of degree three},pdfauthor={Zhouding Liu}}
+
+\begin{document}
+\begin{abstract}
+On a fixed recurrent simple graph of maximum degree three, start with unit
+conductances. At deterministic times lower one edge at a time, each at most
+once, to a fixed value $\alpha$. For every $0<\alpha<1/2$ we give such a
+graph and schedule for which the walk almost surely leaves every finite set,
+from every starting point. All frozen networks, including the limit, are
+recurrent. The gaps between successive changes can exceed any prescribed
+sequence. The same example works in discrete time and for both standard
+continuous-time clocks. This answers two questions of Li and Park. A uniform
+estimate for a discrete Poisson equation controls both the exit law from a
+large finite region and the probability of an early crossing.
+\end{abstract}
+\maketitle
+
+\section{The result}
+
+Write $\pi_t(x)=\sum_{y\sim x}c_t(x,y)$ and $P_t(x,y)=c_t(x,y)/\pi_t(x)$.
+In discrete time the step from time $t$ to time $t+1$ uses $P_t$. We also
+consider continuous time with jump rates $c_t(x,y)$ or $P_t(x,y)$, taking
+the environment right continuous and constant between integers. Transience
+will mean that each finite set is eventually left forever, almost surely.
+
+Amir, Benjamini, Gurel-Gurevich and Kozma \cite[Conjecture 7.1]{A} asked
+whether uniformly comparable decreasing conductances preserve recurrence.
+Li and Park \cite[Theorem 1.10]{LP} disproved this by a construction in which
+the probability of escape can be made arbitrarily close to one. Their
+vertices can have infinite degree and their vertex conductances are
+unbounded. They ask whether one can bound the degrees or the vertex
+conductances \cite[Remark 6.5]{LP}, and whether escape can occur almost
+surely \cite[end of Section 7]{LP}.
+
+\begin{theorem}\label{thm}
+Fix $0<\alpha<1/2$ and any sequence of positive integers $(b_j)_{j\ge1}$.
+There is a countably infinite connected simple graph of maximum degree three
+and a deterministic sequence of changes at positive integer times $s_j$,
+with $s_{j+1}-s_j\ge b_j$, having the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Initially every edge has conductance one. Each change lowers a single
+previously unchanged edge to $\alpha$.
+\item Every frozen network, including the limit, is recurrent.
+\item From every vertex the walk is transient for all three choices of clock.
+\end{enumerate}
+\end{theorem}
+
+In particular $\pi_t\le3$. The degree is optimal. Indeed, on a path, until
+hitting $0$ or $N$ from $0<x<N$, the resistance from the current site to
+$N$ is a submartingale. It is harmonic at fixed time and increases with time
+at a fixed site. Stopping gives a probability at least $\alpha(N-x)/N$
+of hitting $0$ first. The exit is almost surely finite by uniform ellipticity.
+Letting $N$ grow, the probability of ever hitting a fixed target is at least
+$\alpha$ from either side at every starting time. Conditional probabilities
+of avoiding the target forever therefore cannot converge to one, so the
+target is hit almost surely. Repeating gives recurrence on a ray or a line.
+A finite component is immediate. We make no sharpness claim for $1/2$.
+
+We retain the moving boundary and record argument of Li and Park. We
+use their suggested local truncation and allow a range of power laws.
+The main issue is to replace both the long jumps and the large holding
+weights while keeping the law of a departure nearly independent of the
+point of entry. Sections~\ref{sec:room} and~\ref{sec:time} do this with
+unweighted finite graphs and long paths. The timing argument allows
+finitely many failures on almost every trajectory.
+
+\section{A drift estimate with room for errors}\label{sec:drift}
+
+Choose $1<\beta<2$ so that $\alpha<(\beta-1)/\beta$. On the nonnegative
+integers take the pairs $i<j\le2i+1$, with weights
+\[
+ a_{j-i},\qquad a_k=\frac1{\lceil k^{1+\beta}\rceil}.
+\]
+In phase $n$ the weight of each pair with both endpoints at most $n$ is
+multiplied by $\alpha$. Write $w^{(n)}_{ij}$ for the resulting symmetric
+weights, zero for missing pairs. Put $p^{(n)}_{ij}=w^{(n)}_{ij}/d^{(n)}_i$,
+where $\alpha\le d^{(n)}_i=\sum_j w^{(n)}_{ij}\le2\sum_k a_k$.
+
+\begin{lemma}\label{drift}
+There exist $1<r<\beta$, $B>0$, $0<\eta<1/3$ and $c>0$ such that for
+all large $n$, the function
+\[
+ V_n(i)=
+ \begin{cases}B+(n-i+1)^r,&i\le n,\\0,&i>n\end{cases}
+\]
+satisfies, for $0\le d=n-i<\eta n$,
+\begin{equation}\label{margin}
+ \sum_j p^{(n)}_{ij}(V_n(j)-V_n(i))\le-c(d+1)^{r-\beta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First include all left jumps of every length, extending the formula for
+$V_n$ to negative indices, and all right jumps. For $B=0$ the unnormalized
+drift is
+\begin{align*}
+ H_r(d)={}&\alpha\sum_{k\le d}a_k
+ ((D+k)^r+(D-k)^r-2D^r)\\
+ &+\alpha\sum_{k>d}a_k((D+k)^r-D^r)-D^r\sum_{k>d}a_k,
+ \qquad D=d+1.
+\end{align*}
+As $d\to\infty$, $D^{\beta-r}H_r(d)$ converges to
+\begin{align*}
+ I(r)={}&\alpha\int_0^1
+ \frac{(1+u)^r+(1-u)^r-2}{u^{1+\beta}}\,\dd u\\
+ &+\alpha\int_1^\infty\frac{(1+u)^r-1}{u^{1+\beta}}\,\dd u-\frac1\beta .
+\end{align*}
+Indeed, $k^{1+\beta}a_k\to1$. The Riemann sums near zero and infinity
+are controlled by $C u^{1-\beta}$ and $C u^{r_*-1-\beta}$, respectively,
+uniformly for $1\le r\le r_*<\beta$. The same bounds give continuity.
+Since $I(1)=\alpha/(\beta-1)-1/\beta<0$, fix $r>1$ with $I(r)<0$.
+Taking $B$ large subtracts $B\sum_{k>d}a_k$ and hence gives a bound
+$-c_0 D^{r-\beta}$ for all $d\ge0$, including the finitely many small $d$.
+
+Deleting missing left jumps only decreases this drift. For $d<\eta n$ the
+deleted right jumps have $k>i+1>d$, so the cost of deleting them is at most
+$C(B+D^r)(i+1)^{-\beta}$. Dividing by $D^{r-\beta}$, we can make this
+less than $c_0/2$ by fixing $\eta$ small and then taking $n$ large.
+Normalizing proves \eqref{margin}.
+\end{proof}
+
+\section{Realization on a simple graph}\label{sec:room}
+
+\subsection{Rooms}
+For $L\ge3$ replace every site of the discrete torus $(\Z/L\Z)^5$ by
+an eleven-cycle with labels $0,+1,-1,\ldots,+5,-5$ in cyclic order.
+Join label $+k$ at $z$ to label $-k$ at $z+e_k$, $1\le k\le5$.
+Call the resulting graph $Q(L)$, and the vertices with label zero its
+ports. All internal edges have unit conductance. Write
+$\Delta f(x)=\sum_{y\sim x}(f(x)-f(y))$ for the internal Laplacian.
+
+\begin{lemma}\label{poisson}
+For every mean-zero $f$ on $Q(L)$,
+$\|f\|_\infty\le C\|\Delta f\|_2$, with counting measure and $C$
+independent of $L$.
+\end{lemma}
+\begin{proof}
+In unitary Fourier coordinates in the torus variable, the quadratic form
+of the symbol at $\theta\in[-\pi,\pi)^5$ is the cycle energy of
+$v\in\mathbb C^{11}$ plus $\sum_k|v_{+k}-e^{\mathrm i\theta_k}v_{-k}|^2$.
+The cycle energy controls $\sum_a|v_a-v_0|^2$. By the triangle inequality
+the whole form also controls $\sum_k|1-e^{\mathrm i\theta_k}|^2|v_0|^2$.
+Thus the symbol is bounded below by $c|\theta|^2 I$ away from zero,
+and at zero has a fixed gap off the constant vector. Fourier inversion
+and Cauchy--Schwarz now give
+\[
+ \|f\|_\infty\le C\left(L^{-5}
+ \left(1+\sum_{\theta\ne0}|\theta|^{-4}\right)\right)^{1/2}
+ \|\Delta f\|_2.
+\]
+The factor is bounded, by counting frequencies of spacing $2\pi/L$ in
+successive shells.
+\end{proof}
+
+\subsection{Corridors}
+Replace $i$ by $Q_i=Q(L_i)$. For each allowed pair $i<j$ add
+\[
+ N_{ij}=(1+i+j)^{12}\quad\text{disjoint paths of length}\quad
+ \ell_{ij}=N_{ij}\lceil(j-i)^{1+\beta}\rceil
+\]
+from $Q_i$ to $Q_j$. Each path, called a corridor, uses one port at each
+end. Assign distinct ports for all incidences at a room. Each room has
+only finitely many such incidences. The sizes $L_i$ will be chosen large
+enough for these assignments, and all estimates are uniform in the choice
+of ports. The graph is simple, connected and of maximum degree three.
+
+The unit network is recurrent. Indeed, take the function constant equal
+to $(1-i/M)_+$ in room $i$ and linear on the corridors. It has finite
+support, equals one on $Q_0$ and has energy at most
+\[
+ \sum_{i<M}\sum_{k\ge1}a_k\min(1,k/M)^2=O(M^{1-\beta}).
+\]
+This tends to zero, so the capacity of a vertex of $Q_0$ vanishes.
+Decreasing conductances preserves this energy bound. This proves
+part~\textup{(ii)} for every choice of sizes and schedule below.
+
+\subsection{The frozen exit law}
+In frozen phase $n$, the corridors for a pair $i<j$ have uniform edge
+conductance $\lambda_{ij}=\alpha$ if $j\le n$ and one otherwise.
+At a used port $v$ of $Q_i$ write $j(v)$ for the opposite room
+and $a(v)=\lambda_{i,j(v)}/\ell_{i,j(v)}$, using symmetric indices.
+Set $a=0$ elsewhere in $Q_i$. Then
+\begin{equation}\label{anorm}
+ \sum_{v\in Q_i}a(v)=d^{(n)}_i,\qquad
+ \max_v a(v)\le(1+i)^{-12},\qquad
+ \|a\|_2\le C(1+i)^{-6}.
+\end{equation}
+
+\begin{lemma}\label{exit}
+Starting at any vertex of $Q_i$ in frozen phase $n$, the index of the
+first different room reached has law within $C(1+i)^{-6}$ in total
+variation of $p^{(n)}_{i\cdot}$.
+\end{lemma}
+\begin{proof}
+Give reward $g(j)\in[0,1]$ at the first different room. The hitting time
+is almost surely finite because the region before absorption is finite and
+has an accessible exit from each vertex. Its expected reward $F$ is
+linear on each corridor by harmonicity. Thus on the room,
+\[
+ \Delta F(v)=a(v)(g(j(v))-F(v)),
+\]
+with right side zero off the used ports. Applying Lemma~\ref{poisson}
+after subtracting the mean bounds the oscillation by $2C\|a\|_2$.
+Summation of the equation identifies the $a$-weighted mean of $F$ as
+$\sum_jp^{(n)}_{ij}g(j)$. Now use \eqref{anorm} and take the supremum
+over rewards.
+\end{proof}
+
+\begin{corollary}\label{back}
+In frozen phase $n$, from any vertex of $Q_n$, the probability of
+reaching a room of index at most $(1-\eta)n$ before one of index greater
+than $n$ is at most $C n^{-r}$ for all large $n$.
+\end{corollary}
+
+\begin{proof}
+Observe successive visits to different rooms. The entrance vertices
+form a Markov chain. While $(1-\eta)n<i\le n$, the conditional drift
+of $V_n$ at these visits differs from that in \eqref{margin} by at most
+$C n^{r-6}$, since $0\le V_n\le B+(n+1)^r$ on the graph of indices.
+The negative margin has magnitude at least $c' n^{r-\beta}$. Hence the
+stopped process is a nonnegative supermartingale. It starts at $B+1$
+and is at least $(\eta n)^r$ upon a lower exit. Optional stopping at
+bounded times followed by a limit proves the claim.
+\end{proof}
+
+\newpage
+\section{One edge at a time}\label{sec:time}
+
+For each $n\ge1$, block $n$ changes all corridor edges for pairs $i<n$
+ending at $n$. Within a corridor we lower the edges in order from $Q_i$
+towards $Q_n$. The corridors can be taken in any fixed order. Write $T_n$
+for the first change in block $n$ and $U_n$ for one time unit after its
+last change. Inside a block impose the specified gaps $b_j$. The graph
+is in frozen phase $n$ on $[U_n,T_{n+1})$. Put $U_0=0$.
+
+\begin{lemma}\label{hold}
+Suppose the walk enters $Q_n$ at a stopping time $S\le T_n$.
+Given the history at $S$, the probability that a corridor excursion
+launched from $Q_n$ in $[S,U_n)$, before the first visit to a different
+room, reaches the opposite end before returning and by $T_{n+1}$
+is at most
+\begin{equation}\label{pbound}
+ C\left((1+n)^{-6}+\frac{U_n+1}{|Q_n|}\right).
+\end{equation}
+Here an excursion is launched at the step or jump into a corridor.
+The bound includes excursions still in progress at $U_n$.
+\end{lemma}
+
+\begin{proof}
+Until $T_{n+1}$, along each incident corridor the conductance towards
+$Q_n$ is at least the conductance away from it at every interior
+vertex. Indeed, the edges diminished in a partially changed corridor
+form a segment at the opposite end. The distance along the corridor
+from its port in $Q_n$ is therefore a supermartingale up to an endpoint
+or the deadline. From distance one the conditional chance of success
+by the deadline is at most $1/\ell$, for corridor length $\ell$. This
+also applies if a block starts or ends during the excursion. At $T_{n+1}$
+we stop before using any new transition. In continuous time there is
+almost surely no jump at that deterministic instant.
+
+Put $h(v)=1/\ell$ on its port in $Q_n$ for each incident corridor,
+and zero elsewhere. With $\bar h$ the ordinary mean on $Q_n$, solve
+$\Delta f=h-\bar h$ there with mean zero. By Lemma~\ref{poisson}
+and \eqref{anorm} with all weights one,
+\[
+ \|f\|_\infty\le C(1+n)^{-6},\qquad \bar h\le C/|Q_n|.
+\]
+Extend $f$ constantly from each port along its corridor up to and
+including the far port. Distinctness of these ports makes the extension
+well defined. Stop at $\tau$, the earlier of $U_n$ and the first hit
+of a different room after $S$.
+
+In discrete time, on this stopped region,
+\[
+ (I-P_t)f(x)=\ind_{\{x\in Q_n\}}\,(h(x)-\bar h)/\pi_t(x)
+\]
+before stopping, with zero understood on corridor interiors. Telescoping
+gives, with conditional expectation at $S$,
+\[
+ \E_S\sum_{t=S}^{\tau-1}\ind_{\{X_t\in Q_n\}}\frac{h(X_t)}{\pi_t(X_t)}
+ \le 2\|f\|_\infty+U_n\bar h .
+\]
+Each summand bounds the conditional probability of a launch at that
+step followed by success by the deadline, since the first edge has
+conductance at most one. Summing proves the assertion.
+
+In continuous time use the negative generator in place of $I-P_t$
+and integrate until $\tau$. For rates $P_t$ the same divisor appears.
+For rates $c_t$ it is replaced throughout by one. Dynkin's formula
+gives the same bound. Indeed the expected sum of $1/\ell$ over the
+launches is the integral in expectation of the launch rate times
+$1/\ell$, and the success bound applies conditionally at each launch.
+All jump rates are bounded by three in total.
+\end{proof}
+
+\section{The deterministic schedule and the records}
+After $U_n$ has been specified, choose $L_n$ large enough for all its
+ports and so that
+\[
+ (U_n+1)/|Q_n|\le (n+1)^{-3}.
+\]
+Let $K_n$ consist of the rooms of indices at most $n$ and the interiors
+of all corridors incident to them. This finite set is now specified.
+The frozen chain killed upon entering a room of index greater than $n$
+has, from each point of $K_n$, an accessible exit and an almost surely
+finite lifetime. Its killed law uses no future room sizes or port locations.
+Choose $T_{n+1}>U_n$ respecting the gap constraint, so large that for all
+three clocks and every starting point in $K_n$ at $U_n$, the probability
+of having no such exit strictly before $T_{n+1}$ is at most $(n+1)^{-3}$.
+The number of edges in block $n+1$ is already known. This specifies
+$U_{n+1}$ and continues the deterministic induction.
+
+For clarity, this induction fixes even the future corridors incident to
+$Q_n$ as abstract paths ending at absorbing ports. When a later room is
+built, the paths ending there are attached at distinct vertices with
+label zero. This never requires revising an earlier transition prior to
+absorption. The choices do not use the starting point or any observation
+of the walk.
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+It remains to prove transience. Fix a starting vertex and a clock. For
+all large $n$ the initial point lies in $K_n$. If no room above $n$
+has yet been visited by $U_n$, the walk is then in $K_n$. Conditioning
+at $U_n$ and using the first Borel--Cantelli lemma shows that almost surely
+\begin{equation}\label{catch}
+ \text{for every sufficiently large $n$, some room above $n$
+ is visited before $T_{n+1}$.}
+\end{equation}
+In particular the record room indices are unbounded. If $n$ is a
+sufficiently large record, its first visit $S_n$ occurs before $T_n$,
+by \eqref{catch} for $n-1$.
+
+For each $n$ reached by $T_n$, apply Lemma~\ref{hold} at its first
+visit. By the choice of sizes the probabilities are summable. Thus, for
+all large records $n$, no excursion from $Q_n$ launched before $U_n$
+and before leaving for a different room succeeds by $T_{n+1}$. If at
+$U_n$ the walk is still on an excursion, it must return to $Q_n$ before
+visiting a different room, since \eqref{catch} ensures a higher visit
+before $T_{n+1}$. Consequently for such records the first visit to $Q_n$
+at or after $U_n$ occurs before the next different room and before
+$T_{n+1}$.
+
+For every $n$ let $\sigma_n$ be that first visit at or after $U_n$,
+with value infinity if absent. On $\{\sigma_n<T_{n+1}\}$ the conditional
+probability at $\sigma_n$ of reaching a room at or below $(1-\eta)n$
+before any room of index greater than $n$ and before $T_{n+1}$ is bounded by
+$Cn^{-r}$, by extending the frozen phase and applying
+Corollary~\ref{back}. This estimate uses no conditioning on future
+records or on \eqref{catch}. Since $r>1$, a final application of
+Borel--Cantelli excludes these events for all large $n$.
+
+Thus between each sufficiently large record $n$ and the next one, all
+visited rooms have index greater than $(1-\eta)n$. Every fixed room
+is eventually avoided. Each fixed corridor is then also avoided, since
+its endpoints lie in fixed rooms and the walk reaches arbitrarily high
+rooms. This proves the result.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{A} G. Amir, I. Benjamini, O. Gurel-Gurevich and G. Kozma,
+Random walk in changing environment, \emph{Stochastic Process. Appl.}
+\textbf{130} (2020), 7463--7482.
+\href{https://arxiv.org/abs/1504.04870}{arXiv:1504.04870}.
+
+\bibitem{LP} R. Li and J. Park, Recurrence and transience of random walks
+in monotonically changing environments, 2026.
+\href{https://arxiv.org/abs/2609.28848v2}{arXiv:2609.28848v2}.
+\end{thebibliography}
+\end{document}
