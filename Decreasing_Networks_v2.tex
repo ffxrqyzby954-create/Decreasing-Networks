@@ -1,0 +1,440 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\author{Zhouding Liu}
+\date{}
+
+\title[Escape under vanishing decreases]{Almost sure escape under decreasing conductances\\ on a recurrent graph of degree three}
+\subjclass[2020]{Primary 60J10. Secondary 60J27, 60K37, 05C81}
+\keywords{Random walk, changing environment, recurrence, transience, conductance, bounded degree}
+\hypersetup{pdftitle={Almost sure escape under decreasing conductances on a recurrent graph of degree three},pdfauthor={Zhouding Liu}}
+\begin{document}
+\begin{abstract}
+On a recurrent simple graph of maximum degree three there is a
+deterministic sequence of single-edge decreases, each edge changed
+at most once, for which the walk almost surely leaves every finite set.
+All conductances start at one and stay arbitrarily close to one. The
+decreases can tend to zero, with uniform convergence of the environment.
+Even the order and sizes of the changes can be held fixed while the
+timing alone determines recurrence or transience. This answers two
+questions of Li and Park. The construction works for discrete time
+and both standard continuous-time clocks.
+\end{abstract}
+\maketitle
+
+\section{A change of timing}
+
+Write $P_t(x,y)=c_t(x,y)/\pi_t(x)$, where $\pi_t(x)=\sum_z c_t(x,z)$.
+Consider the discrete walk with kernel $P_t$ out of time $t$, and the
+continuous-time walks with rates $P_t(x,y)$ and $c_t(x,y)$. Changes take
+effect at integer times, before the step at that time in the discrete case.
+Recurrence means visiting every vertex at arbitrarily large times almost
+surely, and transience means eventually avoiding every finite set almost
+surely.
+
+Li and Park \cite[Theorem 1.10]{LP} disproved the decreasing recurrence
+part of \cite[Conjecture 7.1]{A}. Their example has escape probability
+arbitrarily close to one, infinite degrees and unbounded vertex
+conductances. They ask for bounded degree or bounded vertex conductance
+\cite[Remark 6.5]{LP}, and for almost sure transience
+\cite[end of Section 7]{LP}.
+
+\begin{theorem}\label{main}
+Given any sequence $(b_j)_{j\ge1}$ of positive integers, there is a
+connected recurrent simple graph of maximum degree three and an ordered
+list of distinct edges $(e_j)_{j\ge1}$ with the following property.
+Start with all conductances one. For each $0<\alpha<1$, lower $e_j$
+to $\alpha_j\in[\alpha,1)$ at time $s_j$, making no other changes.
+One can take all $\alpha_j=\alpha$, or one can choose $\alpha_j\to1$.
+For either choice there are two deterministic schedules with
+$s_{j+1}-s_j\ge b_j$, one giving transience and the other recurrence,
+from every starting point for all three clocks. All frozen networks,
+including the limit, are recurrent.
+\end{theorem}
+
+In the second version, $\sup_e|c_t(e)-c_\infty(e)|\to0$. Degree three
+is minimal. On a path started at $0<x<N$, the resistance from the
+current point to $N$ is a submartingale until hitting $0$ or $N$.
+It is harmonic at fixed time and nondecreasing at a fixed point.
+Stopping gives probability at least $\alpha(N-x)/N$ of hitting $0$ first,
+since resistances per edge are in $[1,1/\alpha]$. The exit is almost
+surely finite by uniform ellipticity. Letting $N$ grow gives a uniform
+positive chance of hitting any fixed target, from either infinite side
+at any starting time. On a finite side the chance is one. Conditional
+probability convergence and repetition give recurrence.
+
+The first version of this paper used a one-dimensional power law and
+required $\alpha<1/2$. Here we use the transverse motion of the companion
+paper \cite{T}, which addresses transience of the limit network. The
+routing is different. Between successive strips the entire current must
+pass through a row of very small conductances. The walk descends to this
+row while the boundary moves to the right, then enters the next strip
+at the top. We give the details independently.
+
+\section{The recurrent network}
+
+For dyadic $M\ge64$ form a strip of sites $(i,y)$ with integer coordinates
+$M\le i<2M$, $0\le y\le H=\lceil\sqrt M\rceil$. Put
+\[
+ K=M/16,\qquad \eps=8\log(M)/H,\qquad q_y=M^{-4} e^{\eps y}.
+\]
+The entrance of this strip is $o_M=(3M/2,H)$. Use the following links,
+with the indicated weights, whenever the two endpoints belong to the
+strip:
+\[
+ (i,y)\longleftrightarrow(i+k,y),\quad 2\le k\le K,\quad q_y/k^2,
+ \qquad
+ (i,y)\longleftrightarrow(i+1,y-1),\quad y\ge1,\quad q_y .
+\]
+Add a link of weight one from \emph{every} bottom site $(i,0)$ to
+$o_{2M}$. No other links join strips. Horizontal lengths two and three
+connect each row.
+
+We describe the actual unit graph. Each site becomes a room of side $L$.
+Replace the vertices of $(\Z/L\Z)^5$ by cycles of length eleven with
+labels $0,+1,-1,\ldots,+5,-5$ in cyclic order. Connect $+k$ at $x$
+to $-k$ at $x+e_k$. Labels zero are ports. For a link of weight $w$
+within or out of strip $M$, use $N=M^{28}$ corridors of length
+$\ell=\lceil N/w\rceil$, each a simple path with separate interior
+vertices, assigning a distinct port to every path endpoint at a room.
+Choose $L\ge3$ sufficiently large, as specified below. This gives a
+simple graph of maximum degree three. With the endpoints identified
+within each room, the effective link weight is $N/\ell=w(1+O(M^{-24}))$.
+
+The graph is recurrent. For each $M$ give value one to all earlier
+strips and all positive heights of strip $M$, and zero to its bottom
+and all later strips. Take these values on entire rooms and interpolate
+linearly on corridors. The function has finite support. Only the diagonals
+from height one to zero contribute energy, at most $M q_1=O(M^{-3})$.
+Thus the capacity of a vertex of the first strip is zero. The same energy
+bound holds for every decrease.
+
+\subsection{Observation at room visits}
+Group changes in blocks indexed by the integer columns $n\ge64$.
+In block $n$, for internal links with both heights positive and right
+endpoint in column $n$, lower every corridor edge to a common factor
+$\lambda=\lambda(M)\in[\alpha,1)$. Use any fixed order of corridors
+and work from left to right within each one. All links incident to the
+bottom and all interstrip links remain unchanged. Frozen phase $n$ is the
+network after block $n$. At a room the next observation is made at the
+first hit of a different room, ignoring all excursions that return.
+
+\begin{lemma}\label{obs}
+In a frozen phase, uniformly in the starting vertex in a room of strip
+$M$, the law of the next observation differs in total variation by at most
+$C M^{-10}$ from the law proportional to the link weights with their
+current factors.
+\end{lemma}
+\begin{proof}
+For the internal positive Laplacian $\Delta$ on a room,
+\begin{equation}\label{P}
+ \|f\|_\infty\le C\|\Delta f\|_2\qquad(\textstyle\sum f=0),
+\end{equation}
+with counting measure. In unitary Fourier coordinates on the torus the
+energy of a vector $v$ at frequency $\theta$ is the cycle energy plus
+$\sum_k |v_{+k}-e^{\mathrm i\theta_k}v_{-k}|^2$. The cycle controls
+all differences from $v_0$, so the form also controls
+$\sum_k |1-e^{\mathrm i\theta_k}|^2|v_0|^2$. The symbol is bounded
+below by $c|\theta|^2 I$ on $[-\pi,\pi)^5$ away from zero, with a fixed
+gap on the mean-zero subspace at zero. Fourier inversion and
+Cauchy--Schwarz prove \eqref{P}, since
+$L^{-5}(1+\sum_{\theta\ne0}|\theta|^{-4})\le C$.
+
+At each used port $v$ let $a(v)$ be the current corridor edge weight
+divided by its length, and write $j(v)$ for the opposite room. Set $a=0$
+elsewhere. The sum of incident link weights is at most $C M^4$ even at
+the entrance, where there are $M/2$ incoming links of weight one.
+Each link contributes at most $w/\sqrt N$ to $\|a\|_2$, so
+$\|a\|_2\le C M^{-10}$, also for arrivals from the previous strip.
+For any reward $0\le g\le1$ at the next room the expected reward $F$
+obeys $\Delta F(v)=a(v)(g(j(v))-F(v))$ by linearity on corridors.
+The exit is almost surely finite by finiteness of the region before
+exit. Equation \eqref{P} bounds the oscillation of $F$ by $2C\|a\|_2$,
+and summation identifies its $a$-weighted mean as the average of the
+rewards with weights $a$. Rounding lengths costs $O(M^{-24})$ in
+the normalized law. This proves the assertion.
+\end{proof}
+
+\section{Descent within one strip}
+
+Fix $\lambda<1$. Constants may depend on it. Start in a room of positive
+height $y$ in column $n$ with $3M/2\le n<7M/4$, in frozen phase $n$.
+At successive observations let $(I_j,Y_j)$ be the room coordinates
+and $d_j=n-I_j$. Stop at the first observation $\tau$ with
+\[
+ d_j<0,\quad d_j\ge\eta M,\quad Y_j=0,\quad
+ \text{or a return to the preceding strip},
+\]
+where $\eta<1/16$ will be chosen. On a return to the preceding strip
+set the terminal height to zero. Its column index is taken in that
+earlier strip. Before stopping, all internal lengths through $K$ are
+available horizontally. The prior strip is accessible only at $o_M$.
+
+\begin{lemma}\label{trial}
+For some $1/2<r<1$, $c>0$ and all sufficiently large $M$, uniformly
+over the indicated starts,
+\begin{align}
+ \E\tau&\le C M^{1-r},&
+ \Pp(d_\tau\ge\eta M)&\le C M^{-r},\label{taub}\\
+ \E(I_\tau-n)_+&\le C M^{1-r}\log M,&
+ \E Y_\tau&\le y-c .\label{drifty}
+\end{align}
+A return to the preceding strip counts as a lower exit in \eqref{taub}.
+\end{lemma}
+\begin{proof}
+Write $D=d+1$ and use $V(d)=B+D^r$ for $d\ge0$, zero for $d<0$.
+We show a conditional drift at most $-c_0D^{r-1}$ before stopping.
+First allow all lengths, both diagonal steps with the same base weight,
+and no incoming links from the previous strip. In units of $q_y$, with
+$B=0$, the unnormalized drift is
+\[
+ \lambda\sum_{k\le d}\frac{(D+k)^r+(D-k)^r-2D^r}{k^2}
+ +\lambda\sum_{k>d}\frac{(D+k)^r-D^r}{k^2}
+ -D^r\sum_{k>d}k^{-2}.
+\]
+Multiplication by $D^{1-r}$ gives in the limit $d\to\infty$ the quantity
+$\lambda J(r)-1$, where
+\[
+ J(r)=\int_0^1\frac{(1+u)^r+(1-u)^r-2}{u^2}\,\dd u+
+ \int_1^\infty\frac{(1+u)^r-1}{u^2}\,\dd u.
+\]
+The Riemann sums and continuity for $1/2\le r\le r_*<1$ follow from a
+bounded integrand near zero and the bound $C u^{r_*-2}$ at infinity.
+In particular $J(1/2)=1$. Indeed, subtracting one replaces the numerator
+in the second integral by $\sqrt{1+u}-2$ at this exponent. Integration
+by parts gives
+\[
+ J(1/2)-1=\frac12\lim_{h\downarrow0}
+ \left(\int_h^\infty\frac{\dd u}{u\sqrt{1+u}}-
+       \int_h^1\frac{\dd u}{u\sqrt{1-u}}\right)=0,
+\]
+since each integral is $\log(4/h)+o(1)$. Choose $r>1/2$ with
+$\lambda J(r)<1$. Adding $B$ subtracts $B\sum_{k>d}k^{-2}$, which
+gives a strict bound $-c_2 D^{r-1}$ also for the finitely many small
+$d$ by taking $B$ large.
+
+Truncating the left tail helps and truncating the right tail costs at
+most $C(B+D^r)/K$. Take $\eta$ small and then $M$ large. The change
+in the left diagonal costs $O(\eps D^{r-1})$, and its omission at the
+top helps. The permanent right diagonal at height one can only help.
+At the entrance the incoming links have total relative weight at most
+$M/(2q_H)=O(M^{-3})$. Even charging $O(M^r)$ for a return, their
+contribution is $O(M^{r-3})$. The total relative weight is bounded above
+and below by positive constants. After normalization Lemma~\ref{obs}
+costs at most $O(M^{r-10})$. This proves the claimed drift.
+
+Summing the drift up to $\tau\wedge m$ and letting $m\to\infty$ proves
+\eqref{taub}, since $V(0)=B+1$ and $D^{r-1}\ge c_3 M^{r-1}$ before
+stopping. Each conditional expected positive horizontal increment is at
+most $C\log M$ by summing $k/k^2$ and using Lemma~\ref{obs}. This gives
+the first estimate of \eqref{drifty}. The unnormalized mean height change
+in units of $q_y$ is at most $\lambda e^\eps-1$ at $d=0$ and
+$\lambda(e^\eps-1)$ at $d>0$. The top and bottom conventions only
+decrease these bounds. Thus the first step has mean height change at
+most $-2c<0$ after normalization and the error in Lemma~\ref{obs}.
+The total positive drift allowed on all subsequent steps is bounded in
+expectation by $C(\eps+M^{-9})M^{1-r}=o(1)$, proving \eqref{drifty}.
+\end{proof}
+
+\newpage
+\section{Timing the changes}
+
+Write $[T_n,U_n)$ for block $n$, with the graph in frozen phase $n$
+on $[U_n,T_{n+1})$. Start at $T_{64}=1$. Within each block respect the
+prescribed gaps and end one time unit after the last change. Empty blocks
+have length one. The lengths of all corridors are fixed before room sizes
+are chosen.
+
+\begin{lemma}\label{delay}
+Suppose a room $Q$ of column $n$ is entered at a stopping time $S\le T_n$.
+Given the history at $S$, the probability that any excursion launched
+from $Q$ during $[S,U_n)$ before reaching another room hits its opposite
+end before returning and by $T_{n+1}$ is bounded by
+\[
+ C\big(M^{-10}+(U_n+1)M^4/|Q|\big).
+\]
+\end{lemma}
+\begin{proof}
+Up to the deadline $T_{n+1}$ the conductance towards $Q$ in each
+incident corridor is at least that away from $Q$, since in any partial
+change the weakened segment starts at the far end. Distance from $Q$
+is a supermartingale until an endpoint or the deadline. Thus the chance
+of success given a launch is at most $1/\ell$, even if the excursion
+is unfinished at $U_n$.
+
+Set $h(v)=1/\ell$ at each used port of $Q$ and zero elsewhere. The
+mean $\bar h$ is at most $CM^4/|Q|$, and $\|h\|_2\le C M^{-10}$ as
+in Lemma~\ref{obs}. Solve $\Delta f=h-\bar h$ with mean zero and extend
+$f$ constantly from each port up to and including the far port of its
+corridor. All far ports are distinct. Stop at $\sigma$, the earlier of
+$U_n$ and the first hit of another room after $S$. Before stopping,
+$(I-P_t)f$ equals $(h-\bar h)/\pi_t$ on $Q$ and zero on corridor interiors.
+By \eqref{P} and telescoping,
+\[
+ \E_S\sum_{t=S}^{\sigma-1}\ind_{\{X_t\in Q\}}\frac{h(X_t)}{\pi_t(X_t)}
+ \le 2\|f\|_\infty+U_n\bar h\le C M^{-10}+U_n\bar h .
+\]
+The sum in expectation bounds the expected sum of $1/\ell$ over
+launches, hence the desired probability. In continuous time Dynkin's
+formula gives the same estimate by integrating the launch rates times
+$1/\ell$. With rates $c_t$ the divisor $\pi_t$ is replaced by one.
+\end{proof}
+
+Once $U_n$ is fixed, take rooms in column $n$ large enough to supply the
+ports and give $(U_n+1) M^4/|Q|\le M^{-4}$. Let $D_n$ consist of rooms
+up to column $n$ and all incident corridor interiors. The frozen walk
+killed at a room above $n$ has a finite region $D_n$ before killing,
+and each vertex has an accessible exit. No future room size or port
+location affects this killed law. Choose $T_{n+1}>U_n$ respecting the
+gap requirement so that from any point of $D_n$ at $U_n$ the probability
+of no exit strictly before $T_{n+1}$ is at most $n^{-3}$. Impose
+this for all three clocks and all frozen edge weights in $[1/n,1]$.
+Finite paths to the exits have uniformly positive probabilities of
+being followed within a common finite time, so this is possible. Every
+fixed lower bound $\alpha>0$ is covered eventually. The construction
+of the graph and the times therefore uses only the prescribed gaps.
+
+\section{From one entrance to the next}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix a starting point and one of the clocks. Call a room visit a record
+if its column is strictly higher than all previously visited columns.
+By conditioning at $U_n$ and summing the exit errors, almost surely
+for every large $n$ some column above $n$ is seen before $T_{n+1}$.
+Indeed, if none has been seen by $U_n$, the walk is in $D_n$ since the
+initial point belongs to $D_n$ for all large $n$. Thus records are
+unbounded and each large record $n$ occurs before $T_n$, by the same
+assertion for $n-1$.
+
+Apply Lemma~\ref{delay} at the first visit to each column reached by
+$T_n$. These errors too are summable. Hence almost surely at every
+sufficiently large record $n$ the first room of the record is revisited
+or still occupied at or after $U_n$ and before $T_{n+1}$, without any
+different room intervening. Indeed a launch before $U_n$ cannot
+succeed by $T_{n+1}$, and a higher room must be reached before that
+deadline. This also treats a walk in a corridor at $U_n$.
+
+We next use the geometry of the entrances. Except in a finite number
+of initial strips, the first visit to strip $M$ is at $o_M$ and is a
+record. Any passage back to an earlier strip must first visit $o_M$,
+and the next strip cannot be reached without visiting a bottom room in
+strip $M$. These facts follow directly from the interstrip links. They
+allow us to bound the probability of an unsuccessful passage by charging
+a single lower exit, regardless of how often the walk might later enter
+the same strip.
+
+With $\lambda=\alpha$ fixed, consider the first arrival in strip $M$,
+which for large $M$ is necessarily at $o_M$. Start a trial there at the
+first visit at or after $U_n$ to this record room, $n=3M/2$, requiring
+that the record was attained before $T_n$, no other room has intervened
+and the trial starts before $T_{n+1}$. Run the test of Lemma~\ref{trial}
+until its stop or the deadline $T_{n+1}$. On a timely upper exit to
+another positive height below column $7M/4$, use the exit room as the
+next record and impose the same start conditions for its trial. Stop
+on reaching the bottom, making a lower exit, reaching column $7M/4$ or
+above, missing a deadline or failing a start condition. The exceptional
+initial strips in which first arrival is not a record at $o_M$ are
+assigned no trials.
+
+Let $N_*$ count the trials started. Given the history at a trial start,
+one can continue an auxiliary walk frozen in that phase past the deadline.
+The height at the next trial, set to zero if none starts, is bounded by
+$Y_\tau$ of this copy because a continuing trial starts in exactly the
+preceding exit room. Summing \eqref{drifty} with missing heights set to
+zero gives $c\E N_*\le H$. There are at most $M$ trials. The probability
+of any timely lower exit is at most $C M^{-r}\E N_*$. The expected
+total of the positive record advances credited on timely exits is at
+most $C M^{1-r}\log M\,\E N_*$. To reach column $7M/4$ from the entrance
+requires progress at least $M/4$. Thus the probability of either a lower
+exit or such progress in the trials is at most
+\[
+ C M^{1/2-r}\log M .
+\]
+These estimates condition only at trial starts. They are summable over
+dyadic $M$. The earlier almost sure assertions exclude failed starts and
+missed deadlines for all sufficiently large strips. It follows that in
+every sufficiently large strip the first passage from its entrance
+reaches the bottom before returning to the preceding strip.
+
+At this first bottom visit the next different room is $o_{2M}$ except
+with probability at most $C M^{-4}$. Indeed, the permanent link there
+has weight one and all other incident links have total weight $O(M^{-4})$.
+They too are permanent, so Lemma~\ref{obs} applies even across future
+changes. A final application of Borel--Cantelli shows that eventually
+every first passage goes directly from the bottom to the next entrance.
+Since the only way into a new strip is through its entrance, the walk
+eventually avoids each fixed strip. It also eventually avoids each fixed
+corridor, as records are unbounded. This proves transience.
+
+For vanishing decreases choose $\lambda_j=1-(1-\alpha)/j$. Choose
+successively strictly increasing dyadic sizes $M_j$ so large that for
+fixed factor $\lambda_j$ the strip estimates hold from $M_j$ onwards
+and the sum of the last displayed probability bounds over all dyadic
+$M\ge M_j$ is at most $2^{-j}$. Use this factor for
+$M_j\le M<M_{j+1}$ and $\alpha$ below $M_1$. Each trial uses only its
+own strip's factor up to stopping. The delay and bottom bounds are
+uniform. The preceding proof still applies and the decreases tend to zero.
+
+Finally, keep the same graph, edge list and chosen values. Enumerate its
+vertices. Before change $j$ wait in the current recurrent network long
+enough that the first $j$ vertices are all visited during this wait with
+probability at least $1-2^{-j}$ from each of the first $j$ initial
+vertices at time zero, for all three clocks. At each stage the laws at
+the start of the wait have already been determined. Recurrence of the
+frozen network ensures the required finite wait exists, and it can be
+lengthened to meet the gap bound. Borel--Cantelli proves recurrence
+for the second schedule.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{A} G. Amir, I. Benjamini, O. Gurel-Gurevich and G. Kozma,
+Random walk in changing environment, \emph{Stochastic Process. Appl.}
+\textbf{130} (2020), 7463--7482.
+\href{https://arxiv.org/abs/1504.04870}{arXiv:1504.04870}.
+
+\bibitem{LP} R. Li and J. Park, Recurrence and transience of random walks
+in monotonically changing environments, 2026.
+\href{https://arxiv.org/abs/2609.28848v2}{arXiv:2609.28848v2}.
+
+\bibitem{T} Z. Liu, Recurrence on a transient graph under vanishing
+decreases of conductance, 2026.
+\href{https://github.com/ffxrqyzby954-create/Recurrence-on-a-Transient-Graph}{Research preprint}.
+\end{thebibliography}
+\end{document}
