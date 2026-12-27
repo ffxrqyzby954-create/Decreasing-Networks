@@ -22,7 +22,7 @@ The graph is connected, simple and recurrent. Its maximum degree is **three**, w
 
 The [first version](Decreasing_Networks.pdf) ([source](Decreasing_Networks.tex)) gives a direct one-dimensional argument for $\alpha<1/2$. The revised proof uses a second coordinate and a truncated Cauchy kernel. A different connection between the strips in [Recurrence on a transient graph](https://github.com/ffxrqyzby954-create/Recurrence-on-a-Transient-Graph) answers Li and Park's Question 7.4. Both revised arguments are self-contained.
 
-This is an AI-assisted, unrefereed proof. Independent checks of the entrance, overshoot and timing estimates are welcome.
+This proof has not been peer reviewed. Independent checks of the entrance, overshoot and timing estimates are welcome.
 
 Build with `latexmk -pdf Decreasing_Networks_v2.tex` using TeX Live.
 
